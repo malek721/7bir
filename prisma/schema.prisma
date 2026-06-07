@@ -1,0 +1,130 @@
+// منصة حِبر — مخطط قاعدة البيانات
+// PostgreSQL (Supabase / Neon) عبر Prisma ORM
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Plan {
+  FREE
+  PRO
+  UNLIMITED
+}
+
+enum HumanizeMode {
+  BALANCED // متوازن
+  LIGHT // خفيف (أكاديمي)
+  RADICAL // جذري (محادثة)
+}
+
+enum Dialect {
+  MSA // الفصحى المعاصرة
+  EGYPTIAN // مصرية
+  GULF // خليجية
+  LEVANTINE // شامية
+  MAGHREBI // مغاربية
+  IRAQI // عراقية
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+
+  plan          Plan      @default(FREE)
+  // رصيد الكلمات المتبقّي للدورة الحالية
+  wordCredits   Int       @default(500)
+  creditsResetAt DateTime @default(now())
+
+  accounts      Account[]
+  sessions      Session[]
+  styleSamples  StyleSample[] // البصمة الأسلوبية الشخصية
+  jobs          HumanizeJob[]
+  subscription  Subscription?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+// عيّنات أسلوب الكاتب — تُستخدم لمحاكاة بصمته
+model StyleSample {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  content   String   @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// سجلّ عمليات الأنسنة
+model HumanizeJob {
+  id            String       @id @default(cuid())
+  userId        String
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  inputText     String       @db.Text
+  outputText    String?      @db.Text
+  mode          HumanizeMode @default(BALANCED)
+  dialect       Dialect      @default(MSA)
+  wordCount     Int          @default(0)
+  humanityScore Float? // نسبة "البشرية" المتوقعة بعد الفحص
+  createdAt     DateTime     @default(now())
+
+  @@index([userId])
+}
+
+model Subscription {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  stripeCustomerId     String?  @unique
+  stripeSubscriptionId String?  @unique
+  stripePriceId        String?
+  plan                 Plan     @default(FREE)
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+// ===== جداول Auth.js (NextAuth) =====
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}

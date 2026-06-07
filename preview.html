@@ -1,0 +1,863 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حِبر — أنسنة النصوص العربية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com/">
+<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&amp;family=Aref+Ruqaa:wght@400;700&amp;family=Tajawal:wght@300;400;500;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+
+<style>
+@charset "utf-8";
+
+:root { --paper: #F2EADB; --paper-2: #EAE0CD; --ink: #1B2620; --ink-soft: #2C3A32; --clay: #CF5B36; --clay-deep: #B0461F; --sage: #7C8B6B; --gold: #C79A3C; --line: #D8CBB2; --muted: #6F6552; --card: #FBF6EC; }
+
+* { margin: 0px; padding: 0px; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body { font-family: Tajawal, sans-serif; background: var(--paper); color: var(--ink); line-height: 1.75; overflow-x: hidden; position: relative; }
+
+body::before { content: ""; position: fixed; inset: 0px; z-index: 9999; pointer-events: none; opacity: 0.04; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+h1, h2, h3, .kufi { font-family: "Reem Kufi", sans-serif; letter-spacing: -0.5px; }
+
+.ruqaa { font-family: "Aref Ruqaa", serif; }
+
+.mono { font-family: "Space Mono", monospace; direction: ltr; unicode-bidi: embed; }
+
+a { text-decoration: none; color: inherit; }
+
+.wrap { max-width: 1180px; margin: 0px auto; padding: 0px 28px; }
+
+.accent { color: var(--clay); }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 100px; border: 1.5px solid var(--ink); }
+
+header { position: sticky; top: 0px; z-index: 100; background: rgba(242, 234, 219, 0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+
+nav { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+
+.logo { display: flex; align-items: center; gap: 11px; font-family: "Reem Kufi"; font-weight: 700; font-size: 25px; }
+
+.logo .mark { width: 40px; height: 40px; border-radius: 11px; background: var(--ink); display: grid; place-items: center; color: var(--paper); font-size: 23px; transform: rotate(-6deg); }
+
+.nav-links { display: flex; gap: 30px; align-items: center; font-weight: 500; font-size: 15px; }
+
+.nav-links a { position: relative; transition: 0.25s; color: var(--ink-soft); }
+
+.nav-links a:hover { color: var(--clay); }
+
+.nav-cta { display: flex; align-items: center; gap: 14px; }
+
+.btn { font-family: Tajawal; font-weight: 700; cursor: pointer; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; transition: 0.22s; font-size: 15px; }
+
+.btn-ghost { background: none; color: var(--ink); padding: 10px 6px; }
+
+.btn-solid { background: var(--ink); color: var(--paper); padding: 11px 24px; border-radius: 100px; }
+
+.btn-solid:hover { background: var(--clay); transform: translateY(-2px); }
+
+.btn-clay { background: var(--clay); color: rgb(255, 255, 255); padding: 11px 24px; border-radius: 100px; }
+
+.btn-clay:hover { background: var(--clay-deep); transform: translateY(-2px); }
+
+.menu-toggle { display: none; font-size: 26px; background: none; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; }
+
+.hero { padding: 70px 0px 40px; position: relative; }
+
+.hero-grid { display: grid; grid-template-columns: 1fr; gap: 48px; text-align: center; align-items: center; }
+
+.hero .eyebrow { margin-bottom: 24px; }
+
+.hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.08; font-weight: 700; margin-bottom: 22px; }
+
+.hero h1 .stroke { position: relative; display: inline-block; }
+
+.hero h1 .stroke svg { position: absolute; bottom: -12px; right: 0px; width: 100%; }
+
+.hero p.sub { font-size: clamp(17px, 2.4vw, 21px); color: var(--muted); max-width: 640px; margin: 0px auto 30px; font-weight: 400; }
+
+.hero-stats { display: flex; gap: 38px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+
+.stat .n { font-family: "Reem Kufi"; font-size: 30px; font-weight: 700; color: var(--clay); line-height: 1; }
+
+.stat .l { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+.tool { margin-top: 54px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 24px; box-shadow: 14px 16px 0 var(--ink); overflow: hidden; text-align: right; }
+
+.tool-tabs { display: flex; border-bottom: 1.5px solid var(--line); background: var(--paper-2); }
+
+.tool-tab { padding: 15px 26px; font-weight: 700; font-size: 15px; cursor: pointer; border-left: 1.5px solid var(--line); display: flex; align-items: center; gap: 8px; transition: 0.2s; }
+
+.tool-tab.active { background: var(--card); color: var(--clay); }
+
+.tool-tab:not(.active):hover { background: var(--paper); }
+
+.tool-body { display: grid; grid-template-columns: 1fr 1fr; min-height: 330px; }
+
+.panel { padding: 22px 24px; position: relative; }
+
+.panel.left { border-left: 1.5px dashed var(--line); }
+
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+
+.panel-head .label { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+
+.panel-head .label .dot { width: 9px; height: 9px; border-radius: 50%; }
+
+.dot.in { background: var(--sage); }
+
+.dot.out { background: var(--clay); }
+
+.toolbar { display: flex; gap: 8px; }
+
+.chip { font-size: 12px; font-weight: 700; padding: 5px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--paper); cursor: pointer; transition: 0.2s; color: var(--muted); }
+
+.chip:hover { border-color: var(--ink); color: var(--ink); }
+
+.editor { font-size: 15.5px; color: var(--ink-soft); line-height: 1.9; min-height: 170px; }
+
+.placeholder { color: rgb(168, 156, 132); }
+
+.out-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 14px; color: rgb(168, 156, 132); text-align: center; }
+
+.out-empty .ic { width: 62px; height: 62px; border-radius: 16px; border: 1.5px dashed var(--line); display: grid; place-items: center; font-size: 28px; color: var(--sage); }
+
+.tool-foot { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-top: 1.5px solid var(--line); background: var(--paper-2); flex-wrap: wrap; gap: 14px; }
+
+.mode-select { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; }
+
+.mode-select select { font-family: Tajawal; font-weight: 700; border: 1.5px solid var(--ink); border-radius: 9px; padding: 7px 12px; background: var(--card); cursor: pointer; }
+
+.wcount { font-size: 13px; color: var(--muted); font-weight: 500; }
+
+.foot-actions { display: flex; gap: 12px; }
+
+.btn-lg { padding: 13px 30px; border-radius: 11px; font-size: 15px; }
+
+.trust { padding: 34px 0px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 64px; }
+
+.trust p { text-align: center; font-size: 13px; font-weight: 700; letter-spacing: 1px; color: var(--muted); margin-bottom: 18px; }
+
+.brands { display: flex; gap: 44px; justify-content: center; flex-wrap: wrap; align-items: center; opacity: 0.7; }
+
+.brand { font-family: "Reem Kufi"; font-weight: 700; font-size: 21px; color: var(--ink); }
+
+section { padding: 86px 0px; }
+
+.sec-head { text-align: center; max-width: 680px; margin: 0px auto 54px; }
+
+.sec-head .tag { font-size: 13px; font-weight: 700; letter-spacing: 2px; color: var(--clay); margin-bottom: 14px; display: block; }
+
+.sec-head h2 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.15; margin-bottom: 16px; }
+
+.sec-head p { font-size: 18px; color: var(--muted); }
+
+.duality { background: var(--ink); color: var(--paper); position: relative; }
+
+.duality .sec-head h2, .duality .logo { color: var(--paper); }
+
+.duality .sec-head p { color: rgb(185, 194, 183); }
+
+.duality .sec-head .tag { color: var(--gold); }
+
+.compare { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0px; align-items: stretch; max-width: 1000px; margin: 0px auto; }
+
+.cmp-card { background: rgb(35, 48, 42); border: 1.5px solid rgb(58, 73, 64); border-radius: 20px; padding: 28px; }
+
+.cmp-card.before { border-color: rgb(74, 58, 51); }
+
+.cmp-card.after { border-color: var(--gold); }
+
+.cmp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px dashed rgb(58, 73, 64); }
+
+.cmp-badge { font-size: 12px; font-weight: 700; padding: 5px 13px; border-radius: 100px; }
+
+.cmp-badge.ai { background: rgba(207, 91, 54, 0.18); color: rgb(240, 145, 110); }
+
+.cmp-badge.hum { background: rgba(199, 154, 60, 0.2); color: var(--gold); }
+
+.cmp-score { font-family: "Space Mono"; font-size: 30px; font-weight: 700; direction: ltr; }
+
+.cmp-score.red { color: rgb(232, 118, 90); }
+
+.cmp-score.green { color: rgb(155, 192, 126); }
+
+.cmp-text { font-size: 15px; line-height: 1.95; color: rgb(214, 220, 212); }
+
+.cmp-mid { display: grid; place-items: center; padding: 0px 24px; }
+
+.cmp-arrow { width: 60px; height: 60px; border-radius: 50%; background: var(--clay); display: grid; place-items: center; font-size: 26px; color: rgb(255, 255, 255); box-shadow: rgba(207, 91, 54, 0.15) 0px 0px 0px 8px; animation: 2.4s ease 0s infinite normal none running pulse; }
+
+@keyframes pulse { 
+  0%, 100% { box-shadow: rgba(207, 91, 54, 0.15) 0px 0px 0px 8px; }
+  50% { box-shadow: rgba(207, 91, 54, 0.05) 0px 0px 0px 16px; }
+}
+
+.detector-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; justify-content: center; }
+
+.det { font-size: 12px; font-weight: 700; padding: 6px 13px; border-radius: 8px; background: rgb(35, 48, 42); border: 1px solid rgb(58, 73, 64); color: rgb(169, 180, 166); }
+
+.det.pass { border-color: var(--sage); color: rgb(169, 192, 137); }
+
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+
+.step { position: relative; padding-top: 18px; }
+
+.step .num { font-family: "Aref Ruqaa"; font-size: 64px; font-weight: 700; color: var(--clay); line-height: 0.8; opacity: 0.9; }
+
+.step h3 { font-size: 21px; margin: 14px 0px 8px; }
+
+.step p { color: var(--muted); font-size: 15.5px; }
+
+.step::after { content: ""; position: absolute; top: 34px; left: -13px; width: 26px; height: 2px; background: var(--line); }
+
+.step:last-child::after { display: none; }
+
+.bento { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: minmax(170px, auto); gap: 18px; }
+
+.feat { background: var(--card); border: 1.5px solid var(--ink); border-radius: 18px; padding: 26px; transition: 0.25s; display: flex; flex-direction: column; justify-content: space-between; }
+
+.feat:hover { transform: translateY(-5px); box-shadow: 7px 8px 0 var(--ink); }
+
+.feat .fic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; font-size: 24px; margin-bottom: 14px; }
+
+.feat h3 { font-size: 19px; margin-bottom: 8px; }
+
+.feat p { font-size: 14.5px; color: var(--muted); }
+
+.feat.wide { grid-column: span 2; }
+
+.feat.tall { grid-row: span 2; }
+
+.feat.dark { background: var(--ink); color: var(--paper); }
+
+.feat.dark h3 { color: var(--paper); }
+
+.feat.dark p { color: rgb(185, 194, 183); }
+
+.feat.clay { background: var(--clay); color: rgb(255, 255, 255); }
+
+.feat.clay h3, .feat.clay p { color: rgb(255, 255, 255); }
+
+.bg-sage { background: rgba(124, 139, 107, 0.18); }
+
+.bg-gold { background: rgba(199, 154, 60, 0.2); }
+
+.bg-clay { background: rgba(207, 91, 54, 0.15); }
+
+.bg-pap { background: var(--paper-2); }
+
+.lang-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+
+.dialects { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.dia { padding: 11px 20px; border-radius: 100px; border: 1.5px solid var(--ink); font-weight: 700; font-size: 15px; transition: 0.22s; cursor: default; background: var(--card); }
+
+.dia:hover { background: var(--ink); color: var(--paper); }
+
+.dia.hot { background: var(--clay); color: rgb(255, 255, 255); border-color: var(--clay); }
+
+.lang-note { margin-top: 22px; font-size: 14px; color: var(--muted); display: flex; gap: 10px; align-items: flex-start; }
+
+.lang-visual { background: var(--card); border: 1.5px solid var(--ink); border-radius: 20px; padding: 34px; box-shadow: 10px 12px 0 var(--ink); }
+
+.lang-visual .big { font-family: "Aref Ruqaa"; font-size: 46px; color: var(--ink); text-align: center; line-height: 1.5; }
+
+.lang-visual .small-glob { text-align: center; font-size: 15px; color: var(--muted); margin-top: 10px; }
+
+.industries { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+
+.ind { padding: 26px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--card); transition: 0.22s; }
+
+.ind:hover { border-color: var(--clay); transform: translateY(-4px); }
+
+.ind .iic { font-size: 30px; margin-bottom: 12px; }
+
+.ind h3 { font-size: 18px; margin-bottom: 6px; }
+
+.ind p { font-size: 14px; color: var(--muted); }
+
+.pricing { background: var(--paper-2); }
+
+.toggle { display: flex; justify-content: center; margin-bottom: 42px; }
+
+.toggle-inner { background: var(--card); border: 1.5px solid var(--ink); border-radius: 100px; padding: 5px; display: flex; gap: 4px; }
+
+.toggle-inner span { padding: 9px 24px; border-radius: 100px; font-weight: 700; font-size: 14px; cursor: pointer; transition: 0.2s; }
+
+.toggle-inner span.on { background: var(--ink); color: var(--paper); }
+
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; align-items: stretch; }
+
+.plan { background: var(--card); border: 1.5px solid var(--ink); border-radius: 20px; padding: 32px 28px; display: flex; flex-direction: column; }
+
+.plan.pop { background: var(--ink); color: var(--paper); transform: scale(1.04); box-shadow: 10px 12px 0 var(--clay); }
+
+.plan.pop h3, .plan.pop .price { color: var(--paper); }
+
+.plan .ptag { font-size: 12px; font-weight: 700; color: var(--clay); letter-spacing: 1px; margin-bottom: 6px; height: 18px; }
+
+.plan.pop .ptag { color: var(--gold); }
+
+.plan h3 { font-size: 23px; margin-bottom: 14px; }
+
+.plan .price { font-family: "Reem Kufi"; font-size: 46px; font-weight: 700; line-height: 1; }
+
+.plan .price small { font-size: 16px; color: var(--muted); font-weight: 500; }
+
+.plan.pop .price small { color: rgb(185, 194, 183); }
+
+.plan ul { list-style: none; margin: 22px 0px; flex: 1 1 0%; display: flex; flex-direction: column; gap: 11px; }
+
+.plan li { font-size: 14.5px; display: flex; gap: 9px; align-items: flex-start; }
+
+.plan li::before { content: "✦"; color: var(--clay); font-size: 13px; margin-top: 3px; }
+
+.plan.pop li::before { color: var(--gold); }
+
+.plan .btn { width: 100%; text-align: center; padding: 13px; border-radius: 11px; }
+
+.plan .btn-out { border: 1.5px solid var(--ink); background: none; color: var(--ink); }
+
+.plan .btn-out:hover { background: var(--ink); color: var(--paper); }
+
+.plan.pop .btn-out { border-color: var(--paper); color: var(--paper); }
+
+.plan.pop .btn-out:hover { background: var(--paper); color: var(--ink); }
+
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.rev { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 24px; break-inside: avoid; }
+
+.rev .stars { color: var(--gold); font-size: 15px; margin-bottom: 10px; }
+
+.rev p { font-size: 15px; color: var(--ink-soft); margin-bottom: 16px; }
+
+.rev .who { display: flex; align-items: center; gap: 11px; }
+
+.rev .av { width: 42px; height: 42px; border-radius: 50%; background: var(--sage); display: grid; place-items: center; color: rgb(255, 255, 255); font-weight: 700; font-family: "Reem Kufi"; }
+
+.rev .who .nm { font-weight: 700; font-size: 15px; }
+
+.rev .who .hd { font-size: 12px; color: var(--muted); }
+
+.faq-list { max-width: 760px; margin: 0px auto; display: flex; flex-direction: column; gap: 12px; }
+
+.faq { border: 1.5px solid var(--line); border-radius: 14px; background: var(--card); overflow: hidden; transition: 0.2s; }
+
+.faq[open] { border-color: var(--ink); }
+
+.faq summary { padding: 20px 24px; font-weight: 700; font-size: 17px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+
+.faq summary::-webkit-details-marker { display: none; }
+
+.faq summary .pm { font-size: 24px; color: var(--clay); transition: 0.2s; line-height: 1; }
+
+.faq[open] summary .pm { transform: rotate(45deg); }
+
+.faq .ans { padding: 0px 24px 22px; color: var(--muted); font-size: 15px; }
+
+.cta { text-align: center; }
+
+.cta-box { background: var(--clay); border-radius: 28px; padding: 70px 40px; position: relative; overflow: hidden; }
+
+.cta-box::before { content: "حِبر"; position: absolute; font-family: "Aref Ruqaa"; font-size: 330px; color: rgba(255, 255, 255, 0.07); bottom: -90px; left: -30px; line-height: 1; }
+
+.cta-box h2 { font-size: clamp(30px, 4.5vw, 48px); color: rgb(255, 255, 255); margin-bottom: 16px; position: relative; }
+
+.cta-box p { color: rgba(255, 255, 255, 0.9); font-size: 19px; margin-bottom: 30px; position: relative; }
+
+.cta-box .btn { position: relative; background: var(--ink); color: rgb(255, 255, 255); padding: 16px 42px; border-radius: 100px; font-size: 17px; }
+
+.cta-box .btn:hover { background: rgb(255, 255, 255); color: var(--clay); }
+
+footer { background: var(--ink); color: rgb(185, 194, 183); padding: 64px 0px 30px; }
+
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 44px; }
+
+.foot-grid .logo { color: var(--paper); margin-bottom: 14px; }
+
+.foot-about { font-size: 14.5px; max-width: 280px; }
+
+.foot-col h4 { color: var(--paper); font-family: "Reem Kufi"; font-size: 16px; margin-bottom: 16px; }
+
+.foot-col a { display: block; font-size: 14px; margin-bottom: 10px; transition: 0.2s; }
+
+.foot-col a:hover { color: var(--clay); padding-right: 4px; }
+
+.foot-bottom { border-top: 1px solid rgb(58, 73, 64); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; font-size: 13px; }
+
+.socials { display: flex; gap: 14px; }
+
+.socials a { width: 36px; height: 36px; border-radius: 9px; border: 1px solid rgb(58, 73, 64); display: grid; place-items: center; transition: 0.2s; }
+
+.socials a:hover { background: var(--clay); border-color: var(--clay); color: rgb(255, 255, 255); }
+
+.reveal { opacity: 0; transform: translateY(26px); transition: 0.7s cubic-bezier(0.2, 0.7, 0.3, 1); }
+
+.reveal.in { opacity: 1; transform: none; }
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .menu-toggle { display: block; }
+  .tool-body, .lang-wrap, .foot-grid { grid-template-columns: 1fr; }
+  .panel.left { border-left-width: medium; border-left-style: none; border-left-color: currentcolor; border-bottom: 1.5px dashed var(--line); }
+  .bento, .industries { grid-template-columns: repeat(2, 1fr); }
+  .steps, .plans, .reviews { grid-template-columns: 1fr; }
+  .feat.wide { grid-column: span 2; }
+  .feat.tall { grid-row: span 1; }
+  .compare { grid-template-columns: 1fr; gap: 20px; }
+  .cmp-mid { padding: 8px 0px; }
+  .cmp-arrow { transform: rotate(90deg); }
+  .plan.pop { transform: none; }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .bento, .industries, .foot-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="#" class="logo"><span class="mark">ح</span>حِبر</a>
+      <div class="nav-links">
+        <a href="#tool">أنسنة النص</a>
+        <a href="#detect">كاشف الذكاء</a>
+        <a href="#langs">اللهجات</a>
+        <a href="#pricing">الأسعار</a>
+        <a href="#faq">الأسئلة</a>
+      </div>
+      <div class="nav-cta">
+        <button class="btn btn-ghost">دخول</button>
+        <button class="btn btn-clay">ابدأ مجاناً</button>
+        <button class="menu-toggle">☰</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="tool" style="padding-top:60px">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="pill eyebrow">✶ أول محرك أنسنة مصمَّم للعربية</span>
+        <h1>حوّل نصوص الذكاء الاصطناعي<br>إلى كتابة <span class="stroke accent">بشريّة
+          <svg viewBox="0 0 200 14" preserveAspectRatio="none"><path d="M2 9 C50 2 150 2 198 7" stroke="#CF5B36" stroke-width="4" fill="none" stroke-linecap="round"></path></svg>
+        </span> لا تُكتشف</h1>
+        <p class="sub">يأخذ «حِبر» ما تكتبه نماذج مثل (ChatGPT) و(Claude) و(Gemini)، ويعيد صياغته بأسلوب إنساني طبيعي يتجاوز كل كواشف الذكاء الاصطناعي — مع الحفاظ التام على المعنى.</p>
+        <div class="hero-stats">
+          <div class="stat"><div class="n">٩٩٫٤٪</div><div class="l">نسبة نجاح التجاوز</div></div>
+          <div class="stat"><div class="n">+٤٢٠ ألف</div><div class="l">كاتب يثق بنا</div></div>
+          <div class="stat"><div class="n">+٥٠</div><div class="l">لغة ولهجة مدعومة</div></div>
+        </div>
+      </div>
+
+      <!-- TOOL BOX -->
+      <div class="tool reveal in">
+        <div class="tool-tabs">
+          <div class="tool-tab">✍️ أنسنة النص</div>
+          <div class="tool-tab active">🔍 كشف الذكاء الاصطناعي</div>
+        </div>
+        <div class="tool-body">
+          <div class="panel left">
+            <div class="panel-head">
+              <span class="label"><span class="dot in"></span> النص الأصلي</span>
+              <div class="toolbar">
+                <span class="chip">⬆ رفع ملف</span>
+                <span class="chip">نموذج تجريبي</span>
+              </div>
+            </div>
+            <div class="editor">
+              <span class="placeholder">الصق هنا النص المُولَّد بالذكاء الاصطناعي... سيتولّى «حِبر» إعادة صياغته بلمسة بشرية تحافظ على فكرتك وتتجاوز الكواشف.</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <span class="label"><span class="dot out"></span> الناتج البشري</span>
+              <div class="toolbar"><span class="chip">📋 نسخ</span></div>
+            </div>
+            <div class="out-empty">
+              <div class="ic">٪</div>
+              <div>سيظهر هنا نصك بعد الأنسنة<br>مع نسبة «البشرية» المتوقعة</div>
+            </div>
+          </div>
+        </div>
+        <div class="tool-foot">
+          <div class="mode-select">
+            <span>نمط الأنسنة:</span>
+            <select>
+              <option>متوازن</option>
+              <option>خفيف (أكاديمي)</option>
+              <option>جذري (محادثة)</option>
+            </select>
+          </div>
+          <span class="wcount">٠ / ٥٠٠ كلمة</span>
+          <div class="foot-actions">
+            <button class="btn btn-out" style="border:1.5px solid var(--ink);background:none;padding:13px 22px;border-radius:11px">افحص الآن</button>
+            <button class="btn btn-clay btn-lg">أنسِن النص ✶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <p>يستخدمه كتّاب ومسوّقون في</p>
+    <div class="brands">
+      <span class="brand">المنصّة</span><span class="brand">رواق</span>
+      <span class="brand">سطور</span><span class="brand">مُحتوى</span>
+      <span class="brand">نون</span><span class="brand">قلم</span>
+    </div>
+  </div>
+</div>
+
+<!-- DUALITY BEFORE/AFTER -->
+<section class="duality" id="detect">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag">من الآلة إلى الإنسان</span>
+      <h2>شاهد التحويل بعينيك</h2>
+      <p>نفس المعنى، روح مختلفة. يكسر «حِبر» البصمة الآلية المتوقعة ويعيد للنص نبضه الإنساني.</p>
+    </div>
+    <div class="compare reveal in">
+      <div class="cmp-card before">
+        <div class="cmp-top">
+          <span class="cmp-badge ai">◈ نصّ آلي</span>
+          <span class="cmp-score red">٩٨٪</span>
+        </div>
+        <p class="cmp-text">تُعدّ أعمال اللطف الصغيرة من أهم الأمور التي تسهم بشكل فعّال في تحسين حياة الأفراد، حيث تلعب دوراً حيوياً في نشر الإيجابية. علاوة على ذلك، تجدر الإشارة إلى أنها تخلق موجات من التأثير الإيجابي في عالمنا المعاصر.</p>
+        <div class="detector-row">
+          <span class="det">GPTZero</span><span class="det">Originality</span><span class="det">Turnitin</span>
+        </div>
+      </div>
+      <div class="cmp-mid"><div class="cmp-arrow">←</div></div>
+      <div class="cmp-card after">
+        <div class="cmp-top">
+          <span class="cmp-badge hum">✦ كتابة بشرية</span>
+          <span class="cmp-score green">٢٪</span>
+        </div>
+        <p class="cmp-text">اللطف، حتى في أبسط صوره، يترك أثراً يصعب وصفه. كلمةٌ طيبة هنا، يدٌ تُمَدّ هناك... أشياء صغيرة لكنها تُبقي القلوب دافئة. وفي زمنٍ صار فيه الناس أبعد عن بعضهم، تذكّرنا هذه اللفتات بأننا، في النهاية، بشر.</p>
+        <div class="detector-row">
+          <span class="det pass">✓ GPTZero</span><span class="det pass">✓ Originality</span><span class="det pass">✓ Turnitin</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag">بثلاث خطوات</span>
+      <h2>الطريق إلى نص بشري</h2>
+    </div>
+    <div class="steps reveal in">
+      <div class="step">
+        <div class="num mono">٠١</div>
+        <h3>الصق نصّك</h3>
+        <p>انسخ المحتوى المُولَّد بالذكاء الاصطناعي والصقه، أو ارفع ملفاً مباشرة من جهازك.</p>
+      </div>
+      <div class="step">
+        <div class="num mono">٠٢</div>
+        <h3>اختر النمط واضغط</h3>
+        <p>حدّد قوة الأنسنة المناسبة لهدفك، ودع المحرك يعيد صياغة النص في ثوانٍ.</p>
+      </div>
+      <div class="step">
+        <div class="num mono">٠٣</div>
+        <h3>انسخ واستخدم بثقة</h3>
+        <p>احصل على نص بشري خالٍ من البصمة الآلية، جاهز للنشر أينما شئت دون قلق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES BENTO -->
+<section style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag">لماذا حِبر</span>
+      <h2>محرك بُني للعربية أولاً</h2>
+      <p>أغلب الأدوات تُجيد الإنجليزية وتتعثّر في العربية. نحن عكسنا المعادلة.</p>
+    </div>
+    <div class="bento reveal in">
+      <div class="feat tall dark">
+        <div>
+          <div class="fic bg-gold">✦</div>
+          <h3>البصمة الأسلوبية الشخصية</h3>
+          <p>ارفع نماذج من كتابتك، ليتعلّم «حِبر» أسلوبك ويحوّل النصوص لتبدو وكأنك أنت من كتبها بنفسك.</p>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--gold)">PERSONAL_STYLE</span>
+      </div>
+      <div class="feat wide">
+        <div class="fic bg-clay">🔍</div>
+        <h3>كاشف ذكاء مدمج</h3>
+        <p>افحص نصّك على عدة كواشف عالمية داخل المنصة قبل النشر — دون أدوات خارجية.</p>
+      </div>
+      <div class="feat">
+        <div class="fic bg-sage">🎚️</div>
+        <h3>تحكّم بالكثافة</h3>
+        <p>من تعديل خفيف إلى إعادة كتابة جذرية.</p>
+      </div>
+      <div class="feat">
+        <div class="fic bg-pap">🔁</div>
+        <h3>إعادة تكيّفية</h3>
+        <p>يعيد المحاولة تلقائياً حتى يتجاوز الكاشف.</p>
+      </div>
+      <div class="feat clay wide">
+        <div class="fic" style="background:rgba(255,255,255,.2)">🗣️</div>
+        <h3>لهجات عربية أصيلة</h3>
+        <p>فصحى معاصرة، مصرية، خليجية، شامية، مغاربية — ميزة فريدة لا توفّرها أي منصة منافسة.</p>
+      </div>
+      <div class="feat">
+        <div class="fic bg-gold">🛡️</div>
+        <h3>خالٍ من الانتحال</h3>
+        <p>محتوى أصيل لا يتشابه مع غيره.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES / DIALECTS -->
+<section id="langs">
+  <div class="wrap">
+    <div class="lang-wrap">
+      <div class="reveal in">
+        <span class="tag" style="color:var(--clay);font-weight:700;letter-spacing:2px;font-size:13px">تنوّع لغوي</span>
+        <h2 style="font-size:clamp(28px,4vw,42px);margin:14px 0 18px">لهجتك... صوتك</h2>
+        <p style="color:var(--muted);font-size:17px;margin-bottom:26px">لا نكتفي بالفصحى. اختر اللهجة التي تناسب جمهورك ليصلهم المحتوى بصوت قريب وطبيعي.</p>
+        <div class="dialects">
+          <span class="dia hot">الفصحى المعاصرة</span>
+          <span class="dia">مصرية</span>
+          <span class="dia">خليجية</span>
+          <span class="dia">شامية</span>
+          <span class="dia">مغاربية</span>
+          <span class="dia">عراقية</span>
+          <span class="dia">+ ٥٠ لغة عالمية</span>
+        </div>
+        <div class="lang-note">
+          <span style="color:var(--clay)">✦</span>
+          <span>المحرّك يميّز بين الفصحى والعامية الفصيحة، ويتجنّب الترجمة الحرفية من الإنجليزية ليبدو النص عربياً أصيلاً.</span>
+        </div>
+      </div>
+      <div class="lang-visual reveal in">
+        <div class="big">حِبرٌ<br>بكلِّ اللهجات</div>
+        <div class="small-glob">من المحيط إلى الخليج، وأبعد</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section style="background:var(--ink);color:var(--paper)">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag" style="color:var(--gold)">لمن صُمّم</span>
+      <h2 style="color:var(--paper)">مناسب لكل من يكتب</h2>
+    </div>
+    <div class="industries reveal in">
+      <div class="ind" style="background:#23302A;border-color:#3A4940">
+        <div class="iic">✍️</div>
+        <h3 style="color:var(--paper)">صنّاع المحتوى</h3>
+        <p style="color:#B9C2B7">مقالات ومنشورات بصوت بشري يصمد أمام خوارزميات المنصّات.</p>
+      </div>
+      <div class="ind" style="background:#23302A;border-color:#3A4940">
+        <div class="iic">📣</div>
+        <h3 style="color:var(--paper)">المسوّقون</h3>
+        <p style="color:#B9C2B7">نصوص إعلانية مقنعة تتجاوز الكشف وتحرّك الجمهور.</p>
+      </div>
+      <div class="ind" style="background:#23302A;border-color:#3A4940">
+        <div class="iic">🔎</div>
+        <h3 style="color:var(--paper)">خبراء السيو</h3>
+        <p style="color:#B9C2B7">محتوى آمن من عقوبات محرّكات البحث مع حفظ الكلمات المفتاحية.</p>
+      </div>
+      <div class="ind" style="background:#23302A;border-color:#3A4940">
+        <div class="iic">🏢</div>
+        <h3 style="color:var(--paper)">المتاجر والشركات</h3>
+        <p style="color:#B9C2B7">أوصاف منتجات ورسائل بريد تعكس هوية علامتك بصدق.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag">باقات مرنة</span>
+      <h2>ادفع بقدر ما تكتب</h2>
+      <p>ابدأ مجاناً، وارتقِ حين تحتاج المزيد.</p>
+    </div>
+    <div class="toggle reveal in">
+      <div class="toggle-inner">
+        <span>شهري</span>
+        <span class="on">سنوي — وفّر ٣٥٪</span>
+      </div>
+    </div>
+    <div class="plans reveal in">
+      <div class="plan">
+        <div class="ptag">للتجربة</div>
+        <h3>مجّاني</h3>
+        <div class="price">٠ <small>دائماً</small></div>
+        <ul>
+          <li>٥٠٠ كلمة شهرياً</li>
+          <li>نمط أنسنة واحد</li>
+          <li>كاشف ذكاء أساسي</li>
+          <li>دعم الفصحى</li>
+        </ul>
+        <button class="btn btn-out">ابدأ الآن</button>
+      </div>
+      <div class="plan pop">
+        <div class="ptag">الأكثر شيوعاً</div>
+        <h3>المحترف</h3>
+        <div class="price">٣٩ <small>ريال / شهر</small></div>
+        <ul>
+          <li>٥٠٬٠٠٠ كلمة شهرياً</li>
+          <li>كل أنماط الأنسنة</li>
+          <li>كل اللهجات العربية</li>
+          <li>البصمة الأسلوبية الشخصية</li>
+          <li>كاشف ذكاء متقدّم</li>
+          <li>حفظ الكلمات المفتاحية</li>
+        </ul>
+        <button class="btn btn-out">اشترك</button>
+      </div>
+      <div class="plan">
+        <div class="ptag">للفرق والوكالات</div>
+        <h3>غير محدود</h3>
+        <div class="price">١٤٩ <small>ريال / شهر</small></div>
+        <ul>
+          <li>كلمات غير محدودة</li>
+          <li>معالجة بالجملة</li>
+          <li>واجهة برمجية (API)</li>
+          <li>حسابات فريق</li>
+          <li>دعم ذو أولوية</li>
+        </ul>
+        <button class="btn btn-out">تواصل معنا</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag">آراء المستخدمين</span>
+      <h2>كتّاب صاروا أكثر ثقة</h2>
+    </div>
+    <div class="reviews reveal in">
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>«أخيراً أداة تفهم العربية فعلاً. كنت أجرّب أدوات أجنبية تُخرج نصاً ركيكاً، أما هنا فالنتيجة تقرأ كأن إنساناً كتبها.»</p>
+        <div class="who"><div class="av">ل</div><div><div class="nm">لمى العتيبي</div><div class="hd">كاتبة محتوى</div></div></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>«ميزة اللهجات غيّرت عملي. أكتب للجمهور المصري بلهجته وللخليجي بلهجته من نفس المنصة.»</p>
+        <div class="who"><div class="av">ك</div><div><div class="nm">كريم منصور</div><div class="hd">مسوّق رقمي</div></div></div>
+      </div>
+      <div class="rev">
+        <div class="stars">★★★★★</div>
+        <p>«الكاشف المدمج وفّر عليّ وقتاً هائلاً. أكتب، أُنسِن، أفحص، وأنشر — كل ذلك في مكان واحد.»</p>
+        <div class="who"><div class="av">س</div><div><div class="nm">سارة حدّاد</div><div class="hd">خبيرة سيو</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--paper-2)">
+  <div class="wrap">
+    <div class="sec-head reveal in">
+      <span class="tag">أسئلة شائعة</span>
+      <h2>ما قد يدور في ذهنك</h2>
+    </div>
+    <div class="faq-list reveal in">
+      <details class="faq" open="">
+        <summary>ما المقصود بأنسنة النصوص؟ <span class="pm">+</span></summary>
+        <div class="ans">هي إعادة صياغة المحتوى المُولَّد بالذكاء الاصطناعي ليبدو وكأن إنساناً كتبه، عبر كسر الأنماط المتوقعة وتنويع التراكيب وإضافة لمسة طبيعية، بحيث يتجاوز كواشف الذكاء الاصطناعي مع الحفاظ على المعنى.</div>
+      </details>
+      <details class="faq">
+        <summary>هل يحافظ «حِبر» على معنى نصّي الأصلي؟ <span class="pm">+</span></summary>
+        <div class="ans">نعم. المحرك مصمَّم لإعادة الصياغة دون تشويه الفكرة أو حذف المعلومات، فيتغيّر الأسلوب لا المضمون.</div>
+      </details>
+      <details class="faq">
+        <summary>كم لهجة ولغة يدعم؟ <span class="pm">+</span></summary>
+        <div class="ans">يدعم خمس لهجات عربية رئيسية إضافة إلى الفصحى المعاصرة، وأكثر من خمسين لغة عالمية أخرى.</div>
+      </details>
+      <details class="faq">
+        <summary>هل توجد خطة مجانية؟ <span class="pm">+</span></summary>
+        <div class="ans">نعم، خطة مجانية دائمة تتيح أنسنة ٥٠٠ كلمة شهرياً لتجربة المنصة قبل الاشتراك.</div>
+      </details>
+      <details class="faq">
+        <summary>هل بياناتي آمنة؟ <span class="pm">+</span></summary>
+        <div class="ans">نصوصك تُعالَج بسرّية، ولا نشاركها مع أي طرف ثالث، ويمكنك حذف سجلّك في أي وقت.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal in">
+      <h2>أعطِ نصوصك روحاً بشرية</h2>
+      <p>جرّب «حِبر» مجاناً اليوم — دون بطاقة ائتمان.</p>
+      <button class="btn">ابدأ الأنسنة مجاناً ✶</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="logo"><span class="mark">ح</span>حِبر</a>
+        <p class="foot-about">منصّة عربية لأنسنة النصوص المُولَّدة بالذكاء الاصطناعي، تجعل كتابتك طبيعية، أصيلة، وغير قابلة للكشف.</p>
+      </div>
+      <div class="foot-col">
+        <h4>المنتج</h4>
+        <a href="#">أنسنة النص</a>
+        <a href="#">كاشف الذكاء</a>
+        <a href="#">اللهجات</a>
+        <a href="#">واجهة API</a>
+      </div>
+      <div class="foot-col">
+        <h4>الشركة</h4>
+        <a href="#">من نحن</a>
+        <a href="#">المدوّنة</a>
+        <a href="#">تواصل معنا</a>
+        <a href="#">الوظائف</a>
+      </div>
+      <div class="foot-col">
+        <h4>قانوني</h4>
+        <a href="#">شروط الاستخدام</a>
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">سياسة الاسترداد</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ٢٠٢٦ حِبر. جميع الحقوق محفوظة.</span>
+      <div class="socials">
+        <a href="#">𝕏</a><a href="#">in</a><a href="#">f</a><a href="#">▶</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
